@@ -11,3 +11,5 @@ Open index.html directly or run `python3 -m http.server 8000` in this directory.
 - Inter is locally hosted under the SIL Open Font License in assets/OFL.txt.
 
 Before publishing, check the page at phone, tablet and desktop widths, keyboard controls, reduced motion, image loading, CV and contact links. Revert the redesign commit to restore the previous site.
+
+The Oodles Wok logo comes from [the employer website](https://oodleswok.co.uk/assets/logo.webp). The hospital model image is from the 2023 Simul8 submission, page 9. Results use the comparison table on page 23. The PentaCore illustration is a mock-up with no production records.

@@ -85,8 +85,6 @@ small{display:block;font-size:14px;font-weight:450;letter-spacing:-.016em;margin
 .shift{font-size:20px}
 .shift strong{display:block;font-size:100px;letter-spacing:-.08em;line-height:1}
 .roster{width:200px;height:120px;margin-top:20px;background:radial-gradient(circle,#222 49%,transparent 51%) 0 0/40px 40px;animation:line 1s;transform-origin:left}
-.yellow{background:#ffdc67}
-.sign{background:#e5461b;color:white;padding:6% 10%;font-size:clamp(42px,5vw,86px);font-weight:720;letter-spacing:-.045em;line-height:1;transform:rotate(-8deg);box-shadow:0 20px 40px #7b351631;animation:swing 1s}
 .grid,.degree{display:grid;grid-template-columns:1fr 1fr;gap:70px 5%}
 .art{aspect-ratio:1.6;margin-bottom:26px}
 article .mono{margin-bottom:12px;color:#605f59}
@@ -121,7 +119,6 @@ footer .block{padding-bottom:28px}
 @keyframes enter{from{opacity:0;translate:0 16px}}
 @keyframes line{from{transform:scaleX(0)}}
 @keyframes draw{from{stroke-dashoffset:700}}
-@keyframes swing{from{transform:rotate(10deg)}}
 @media(max-width:950px){
 .wrap{width:90%}.btn{height:48px;font-size:14px;padding:0 18px;gap:10px}
 nav{gap:20px}.order .row span{display:none}.devices{font-size:13px}
@@ -160,4 +157,24 @@ footer .actions{font-size:16px}.order{width:86%}.order small,.uni span,.uni smal
   .uni.reached span{animation:enter .6s backwards}
   .uni.reached span:nth-of-type(2){animation-delay:.16s}
   .uni.reached span:last-child{animation-delay:.32s}
+}
+.oodles{width:clamp(80px,8vw,122px);margin-block:-16px;filter:grayscale(1);opacity:.82}
+.wok{background:radial-gradient(circle,#ffdf9c 0 42%,#ffcc71 42.2% 52%,#ffc35a 52.2%)}
+.wok svg{width:78%;height:auto;stroke:none}
+.noodles{animation:toss 1.35s ease-in-out 2}
+@keyframes toss{50%{transform:translateY(-13px)}}
+.hospital{background:#b6dbd7}
+.hospital img{box-shadow:0 16px 32px #17393433}
+.core{background:linear-gradient(140deg,#172841,#476587);container-type:inline-size}
+.ledger{background:#fafbff;border-radius:3cqw;box-shadow:0 3cqw 8cqw #0004;transform:rotate(-4deg);width:68%;padding:4% 5%;color:#192b45;font-size:3.5cqw}
+.ledger hr{border:0;border-top:1px solid #d3dce4;margin:4% 0}
+.ledger small,.steps{font-size:2.5cqw;margin:0}
+.steps{display:grid;gap:1.5cqw;margin-top:4%}
+.steps span:before{content:'✓';display:inline-grid;place-items:center;border-radius:50%;width:3.6cqw;height:3.6cqw;margin-right:1.4cqw;background:#c5efdd;color:#165841}
+.flow b{padding:2.8%;font-size:clamp(10px,1.2vw,18px)}
+.flow i{width:6%}
+@media(max-width:760px){
+.oodles{width:16vw;margin-block:-4px}
+.currys,.gdk{font-size:5.1vw}.cov{font-size:2.86vw}.jlr{font-size:4.3vw}
+.flow b{font-size:3vw}
 }

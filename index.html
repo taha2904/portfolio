@@ -43,6 +43,7 @@
 <b class="currys">currys</b><b class="jlr" aria-label="Jaguar Land Rover">JLR</b>
 <b class="cov"><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M21 48Q14 34 2 30L18 34Q4 28 0 16L15 26Q6 15 9 0L20 24Q25 17 25 10L37 16 29 17Q30 23 27 29L40 22 26 36Z"/></svg>Coventry<br>University</b>
 <b class="gdk">GDK</b>
+<img class="oodles" src="assets/oodles.webp" alt="Oodles Wok">
 </div>
 <section class="wrap block" id="experience">
 <div class="mono label">01 / Career</div><h2>Experience<span>.</span></h2>
@@ -65,9 +66,19 @@
 <p>I worked part-time from November 2021 to April 2023 and returned from September 2024 to January 2026.</p>
 <div class="visual peach"><div class="shift"><strong>15+</strong>people on a shift<div class="roster"></div></div></div>
 </details>
-<details name="role"><summary>Oodles Chinese<small>Temporary Assistant Manager · Apr – Jun 2023</small></summary>
-<p>In Walsall, I supervised day-to-day operations in the run-up to opening. The role gave me a chance to shape routines before the team began serving customers.</p>
-<div class="visual yellow"><div class="sign">Opening<br>soon</div></div>
+<details name="role"><summary>Oodles Wok<small>Temporary Assistant Manager · Apr – Jun 2023</small></summary>
+<p>I interviewed candidates for the Walsall team and supervised day-to-day operations as we prepared the restaurant for its first service.</p>
+<div class="visual wok" aria-hidden="true">
+<svg viewBox="0 0 400 365">
+<g stroke="#241f1c" stroke-width="14" stroke-linecap="round"><path d="m206 189 95-156M220 197 343 62"/></g>
+<g class="noodles" stroke="#ffb431" stroke-width="11" stroke-linecap="round">
+<path d="M81 201q35-83 85-49t82 2q50-31 77 54M92 213q29-72 82-41t88-2q35-18 46 34M115 206q18-39 54-20t89 4q20-11 34 18"/>
+<path stroke="#fff0cc" d="M178 129q-28-20-5-47t-1-45M126 134q-30-20-6-51"/>
+<path stroke="#5e823e" d="m92 145 14 9m162-49 11 16m-79-7 15-10m60 58 10-14"/></g>
+<path fill="#241f1c" d="M54 194h292q-13 85-108 109l13 17H149l13-17Q67 279 54 194"/>
+<path stroke="#241f1c" stroke-width="16" stroke-linecap="round" d="m64 218-38-24m310 24 38-24"/>
+<path stroke="#faf2df" stroke-width="6" d="M93 222q12 35 55 50"/>
+</svg></div>
 </details>
 </div>
 </section>
@@ -85,14 +96,27 @@
 <details><summary>What students preferred</summary><p>Students had to move between university platforms for everyday tasks. I designed shared navigation and built the prototype in HTML, CSS and JavaScript. Participants compared it with the existing portals and rated unified navigation as the most useful feature.</p></details>
 </article>
 <article>
-<div class="art flow"><b>Invoice</b><i></i><b>Review</b><i></i><b>Approval</b></div>
-<div class="mono">Independent · 2026</div><h3>Business operations platform</h3><p>I defined how people in different roles should handle invoices, payments and document approvals across three connected portals.</p>
-<details><summary>How I defined access</summary><p>I mapped each workflow to the people involved, the locations they could access and the actions they could take. I wrote the business rules and data model, then directed AI-assisted implementation using that specification.</p></details>
+<div class="art core" aria-hidden="true"><div class="ledger"><div class="row"><b>PentaCore</b><small>Expenses</small></div><hr><small>Personal expense</small><strong>Parking receipt</strong><div class="steps"><span>Receipt attached</span><span>Repayment recorded</span><span>Bank entry matched</span></div></div></div>
+<div class="mono">Independent · 2026</div><h3>PentaCore</h3>
+<p>I designed and built a live platform for managing company finances, documents and approvals. When someone pays out of pocket, the team can track the expense from the original receipt to repayment.</p>
+<details><summary>From receipt to reimbursement</summary><p>I separated the person who paid from the person who uploaded the receipt. The company can see what it owes, record a repayment and match it to the bank entry. That keeps the original purchase and its repayment linked without counting the expense twice.</p><p>I defined the business rules and directed AI-assisted development. The portal checks each person’s access for the company they’re working in and records who made each change.</p></details>
 </article>
 <article>
 <a class="art power" href="assets/dashboard.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/dashboard.png" alt="Open full-size Power BI summary dashboard with workforce metrics, map and department filters"></a>
 <div class="mono">University coursework · 2025</div><h3>HR analytics dashboard</h3><p>I turned 1,000 public HR records into a Power BI dashboard for exploring headcount, pay and turnover by department and location.</p>
 <details><summary>How I checked the numbers</summary><p>I cleaned the source data in Power Query, separated employee, employment and compensation details into a star schema and wrote DAX measures. I checked the calculated figures against the underlying records.</p></details>
+</article>
+<article>
+<a class="art power hospital" href="assets/hospital.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/hospital.png" alt="Open the Simul8 model showing the five hospital departments from arrival to discharge"></a>
+<div class="mono">University coursework · 2023</div><h3>Hospital patient flow</h3>
+<p>I modelled 2,214 arrivals across five departments in a hypothetical hospital. In my first staffing experiment, 41% of patients left within 150 minutes. In the final simulation, that rose to 86%.</p>
+<details><summary>How I tested staffing levels</summary><p>I used Simul8 to compare three scenarios with the same number of arrivals. I first looked at how fully staff were occupied, then gave each department extra capacity to find peak demand. I set staffing just above those peaks and ran the model again.</p><p>Average time in the hospital fell from 194.8 minutes in the first experiment to 96.6 in the final one. Those figures include treatment and waiting time.</p></details>
+</article>
+<article>
+<div class="art flow" aria-hidden="true"><b>ChatGPT</b><i></i><b>Access check</b><i></i><b>PentaCore</b></div>
+<div class="mono">Independent · 2026</div><h3>Connecting ChatGPT to PentaCore</h3>
+<p>I built a way to ask OpenAI’s ChatGPT about company records without copying them into a prompt. I started by asking which companies my account could access.</p>
+<details><summary>How I kept people in control</summary><p>I connected ChatGPT to the same services the portal uses through the Model Context Protocol (MCP). A signed-in user grants access to specific companies and actions. The live pilot confirmed that ChatGPT could retrieve the permitted company list.</p><p>I tested changes separately with fictional data, including an allowed update and a request the system refused. For sensitive tasks such as amending an agreement, the assistant can propose an edit for a director to review. Signing stays with the authorised person.</p></details>
 </article>
 </div>
 </section>
