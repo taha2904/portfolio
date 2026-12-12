@@ -25,21 +25,6 @@ document.addEventListener('keydown', event => {
   }
 });
 
-const forms = ['a trefoil knot', 'a figure of eight', 'a twisted ring'];
-const sculpture = document.querySelector('#sculpture');
-let index = 0;
-document.querySelectorAll('[data-step]').forEach(button => {
-  button.onclick = () => {
-    index = (index + Number(button.dataset.step) + forms.length) % forms.length;
-    sculpture.src = 'assets/form' + index + '.webp';
-    sculpture.alt = 'An orange ribbed sculpture looping into ' + forms[index];
-    document.querySelector('#counter').textContent = '0' + (index + 1) + ' / 03';
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      sculpture.animate([{opacity:0, translate:'0 10px'}, {opacity:1, translate:'0 0'}], {duration:400});
-    }
-  };
-});
-
 const roles = document.querySelectorAll('.roles details');
 roles.forEach(role => {
   role.querySelector('summary').onclick = event => {

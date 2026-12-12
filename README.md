@@ -5,8 +5,8 @@
 Open index.html directly or run `python3 -m http.server 8000` in this directory. No build or external services are required. The page uses relative paths for the /portfolio/ subdirectory.
 
 - index.html contains the career, project and education copy. Keep employment, independent work and coursework separate.
-- styles.css contains the responsive layout, illustrations and reduced-motion rules. script.js controls the London clock, sculpture gallery, mobile menu and career selection.
-- assets/form*.webp are original pre-rendered sculptures. Career graphics and student portal artwork are illustrative. dashboard.png shows aggregate figures from university coursework using public data.
+- styles.css contains the responsive layout, illustrations and reduced-motion rules. script.js controls the London clock, mobile menu and career selection.
+- assets/portrait.webp uses the supplied photo with a generated transparency mask. The orange accent and oval frame are CSS. Career graphics and student portal artwork are illustrative. dashboard.png shows aggregate figures from university coursework using public data.
 - Preserve the public CV path and check replacement files for personal details and metadata before committing. The existing portfolio PDF remains for legacy links.
 - Inter is locally hosted under the SIL Open Font License in assets/OFL.txt.
 
