@@ -1,139 +1,64 @@
-const $ = (selector, context = document) => context.querySelector(selector);
-const $$ = (selector, context = document) => Array.from(context.querySelectorAll(selector));
-
-const nav = $('.nav');
-const navToggle = $('.nav-toggle');
-const navLinks = $('.nav-links');
-
-function closeNav() {
-	if (!nav) return;
-	nav.classList.remove('open');
-	if (navToggle) navToggle.setAttribute('aria-expanded', 'false');
-}
-
-if (nav && navToggle && navLinks) {
-	navToggle.addEventListener('click', () => {
-		const open = nav.classList.toggle('open');
-		navToggle.setAttribute('aria-expanded', String(open));
-	});
-	navLinks.addEventListener('click', event => {
-		if (event.target.closest('a')) closeNav();
-	});
-	document.addEventListener('click', event => {
-		if (nav.classList.contains('open') && !nav.contains(event.target)) closeNav();
-	});
-}
-
-const year = $('#year');
-if (year) year.textContent = new Date().getFullYear();
-
-const projectGrid = $('#projects-grid');
-const filterBar = $('#tools-filter');
-const categories = $('#categories-grid');
-const exploreControls = $('#explore-controls');
-
-if (projectGrid && filterBar) {
-	const priority = ['site-research', 'multi-portal', 'jlr-thunderclap', 'jlr-aem', 'jlr-competitors', 'coventry-suite', 'ai-automation'];
-	const cards = $$('.card', projectGrid);
-	cards.sort((a, b) => {
-		const aIndex = priority.indexOf(a.dataset.project);
-		const bIndex = priority.indexOf(b.dataset.project);
-		return (aIndex < 0 ? priority.length : aIndex) - (bIndex < 0 ? priority.length : bIndex);
-	}).forEach(card => projectGrid.appendChild(card));
-
-	projectGrid.classList.remove('hide-on-init', 'is-hidden');
-	filterBar.classList.remove('hide-on-init', 'is-hidden');
-	$$('.card', projectGrid).forEach(card => {
-		card.hidden = false;
-		card.style.display = '';
-	});
-	if (categories) categories.dataset.open = 'false';
-	if (exploreControls) exploreControls.classList.add('is-hidden');
-
-	filterBar.addEventListener('click', event => {
-		const button = event.target.closest('[data-tool]');
-		if (!button) return;
-		const selected = button.dataset.tool.toLowerCase();
-		$$('[data-tool]', filterBar).forEach(item => {
-			const active = item === button;
-			item.classList.toggle('active', active);
-			item.setAttribute('aria-selected', String(active));
-		});
-		$$('.card', projectGrid).forEach(card => {
-			const tools = (card.dataset.tools || '').toLowerCase();
-			card.hidden = selected !== 'all' && !tools.includes(selected);
-			card.style.display = '';
-		});
-	});
-}
-
-const projectDataElement = $('#projects-data');
-let projects = {};
-try {
-	projects = projectDataElement ? JSON.parse(projectDataElement.textContent) : {};
-} catch (error) {
-	console.error('Project details could not be loaded.', error);
-}
-
-const modal = $('#project-modal');
-const modalDialog = modal ? $('.modal-dialog', modal) : null;
-const modalTitle = modal ? $('#modal-title', modal) : null;
-const modalSubtitle = modal ? $('.modal-subtitle', modal) : null;
-const modalBody = modal ? $('.modal-body', modal) : null;
-let lastFocusedElement = null;
-
-function renderProjectDetails(projectId) {
-	const project = projects[projectId];
-	if (!project) return '<p>More detail is available on request.</p>';
-	return `
-		<div class="panel">
-			<p><strong>Context:</strong> ${project.context}</p>
-			<p><strong>My role:</strong> ${project.role}</p>
-		</div>
-		<div class="panel">
-			<ol>
-				<li><strong>Problem:</strong> ${project.pao.problem}</li>
-				<li><strong>Actions:</strong> ${project.pao.actions}</li>
-				<li><strong>Outcome:</strong> ${project.pao.outcome}</li>
-			</ol>
-		</div>
-		<div class="panel">
-			<p><strong>Tools and keywords:</strong> ${project.keywords.join(', ')}</p>
-		</div>`;
-}
-
-function openModal(projectId, trigger) {
-	if (!modal || !modalDialog) return;
-	const card = $(`.card[data-project="${projectId}"]`);
-	lastFocusedElement = trigger || document.activeElement;
-	if (modalTitle) modalTitle.textContent = card ? $('h3', card).textContent : projects[projectId]?.title || 'Project details';
-	if (modalSubtitle) modalSubtitle.textContent = card ? $('.subtitle', card).textContent : '';
-	if (modalBody) modalBody.innerHTML = renderProjectDetails(projectId);
-	modal.setAttribute('aria-hidden', 'false');
-	document.body.classList.add('modal-open');
-	modalDialog.focus();
-}
-
-function closeModal() {
-	if (!modal) return;
-	modal.setAttribute('aria-hidden', 'true');
-	document.body.classList.remove('modal-open');
-	if (lastFocusedElement instanceof HTMLElement) lastFocusedElement.focus();
-}
-
-$$('.view-details').forEach(button => {
-	button.addEventListener('click', () => openModal(button.dataset.projectId, button));
+const clock = document.querySelector('#clock');
+const london = new Intl.DateTimeFormat('en-GB', {
+  timeZone:'Europe/London', hour:'2-digit', minute:'2-digit', timeZoneName:'short'
 });
-
-if (modal) {
-	modal.addEventListener('click', event => {
-		if (event.target.matches('[data-modal-close]')) closeModal();
-	});
+function showTime() {
+  clock.textContent = london.format(new Date());
 }
+showTime();
+setInterval(showTime, 10000);
 
+const menu = document.querySelector('#menu');
+const links = document.querySelector('#links');
+function toggleMenu(open) {
+  links.classList.toggle('open', open);
+  menu.setAttribute('aria-expanded', String(open));
+}
+menu.onclick = () => toggleMenu(!links.classList.contains('open'));
+document.addEventListener('click', event => {
+  if (!menu.contains(event.target)) toggleMenu(false);
+});
 document.addEventListener('keydown', event => {
-	if (event.key === 'Escape') {
-		closeNav();
-		closeModal();
-	}
+  if (event.key === 'Escape' && links.classList.contains('open')) {
+    toggleMenu(false);
+    menu.focus();
+  }
 });
+
+const forms = ['a trefoil knot', 'a figure of eight', 'a twisted ring'];
+const sculpture = document.querySelector('#sculpture');
+let index = 0;
+document.querySelectorAll('[data-step]').forEach(button => {
+  button.onclick = () => {
+    index = (index + Number(button.dataset.step) + forms.length) % forms.length;
+    sculpture.src = 'assets/form' + index + '.webp';
+    sculpture.alt = 'An orange ribbed sculpture looping into ' + forms[index];
+    document.querySelector('#counter').textContent = '0' + (index + 1) + ' / 03';
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      sculpture.animate([{opacity:0, translate:'0 10px'}, {opacity:1, translate:'0 0'}], {duration:400});
+    }
+  };
+});
+
+const roles = document.querySelectorAll('.roles details');
+roles.forEach(role => {
+  role.querySelector('summary').onclick = event => {
+    event.preventDefault();
+    roles.forEach(item => item.open = item === role);
+    if (role.getBoundingClientRect().top < 0) role.scrollIntoView({block:'start'});
+  };
+});
+
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.replace('waiting', 'reached');
+      observer.unobserve(entry.target);
+    }
+  }, {threshold:0.25});
+  document.querySelectorAll('.purple,.map,.flow,.uni').forEach(panel => {
+    panel.classList.add('waiting');
+    observer.observe(panel);
+  });
+}

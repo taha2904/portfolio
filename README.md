@@ -1,23 +1,13 @@
-## Taha Amir Khan | Portfolio
+# Taha Amir Khan
 
-Digital Product and Business Analyst focused on improving enterprise web journeys, understanding user behaviour, structuring requirements and turning data into practical decisions.
+[Public portfolio](https://taha2904.github.io/portfolio/) · GitHub Pages · static site
 
-- AEM & Content Operations
-- Behaviour Analytics (Decibel)
-- UX & Web Prototyping (HTML/CSS/JS, Chart.js)
-- Power BI & DAX
-- Simulation & Operations Research
-- Cloud & Network continuity
-- Product platforms, automation and commercial site research
-- B2B technology account experience
+Open index.html directly or run `python3 -m http.server 8000` in this directory. No build or external services are required. The page uses relative paths for the /portfolio/ subdirectory.
 
-The site retains the full project portfolio while surfacing the most relevant and recent work first. It also includes current experience, education, awards and a public CV without a mobile phone number.
+- index.html contains the career, project and education copy. Keep employment, independent work and coursework separate.
+- styles.css contains the responsive layout, illustrations and reduced-motion rules. script.js controls the London clock, sculpture gallery, mobile menu and career selection.
+- assets/form*.webp are original pre-rendered sculptures. Career graphics and student portal artwork are illustrative. dashboard.png shows aggregate figures from university coursework using public data.
+- Preserve the public CV path and check replacement files for personal details and metadata before committing. The existing portfolio PDF remains for legacy links.
+- Inter is locally hosted under the SIL Open Font License in assets/OFL.txt.
 
-### Live site
-Visit the portfolio: `https://taha2904.github.io/portfolio/`
-
-### Contact
-- Email: `tahakhan2904@gmail.com`
-- LinkedIn: `https://linkedin.com/in/taha-amir-khan`
-
-All content © Taha Amir Khan. Please do not reproduce without permission.
+Before publishing, check the page at phone, tablet and desktop widths, keyboard controls, reduced motion, image loading, CV and contact links. Revert the redesign commit to restore the previous site.
